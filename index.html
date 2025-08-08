@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZK-OFAC Compliance Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <h1>🛡️ ZK-OFAC Portal</h1>
+                    <span class="logo__subtitle">Zero-Knowledge Compliance & Fraud Prevention</span>
+                </div>
+                <div class="header__status">
+                    <div id="userStatus" class="user-status">
+                        <span class="status status--info">Not Started</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Home Section -->
+        <section id="homeSection" class="section">
+            <div class="container">
+                <div class="hero">
+                    <h2>Zero-Knowledge OFAC Compliance Portal</h2>
+                    <p>Secure, privacy-preserving compliance verification with immutable identity commitment and fraud prevention</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-card__icon">🔒</div>
+                            <h3>Identity Commitment</h3>
+                            <p>Cryptographic hash locks your details permanently</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-card__icon">✅</div>
+                            <h3>OFAC Verification</h3>
+                            <p>Real-time sanctions database screening</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-card__icon">⚡</div>
+                            <h3>ZK Proof Generation</h3>
+                            <p>Privacy-preserving compliance certificates</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-card__icon">🛡️</div>
+                            <h3>Fraud Prevention</h3>
+                            <p>Immutable records prevent identity tampering</p>
+                        </div>
+                    </div>
+
+                    <div class="cta-section">
+                        <button id="startProcess" class="btn btn--primary btn--lg">
+                            Start Compliance Process
+                        </button>
+                        <p class="cta-note">Begin your secure compliance verification journey</p>
+                    </div>
+                </div>
+
+                <div class="system-metrics">
+                    <h3>System Overview</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-card__value">2,847</div>
+                            <div class="metric-card__label">Total Users</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-card__value">2,456</div>
+                            <div class="metric-card__label">Certificates Issued</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-card__value">99.7%</div>
+                            <div class="metric-card__label">Fraud Prevented</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-card__value">3.2s</div>
+                            <div class="metric-card__label">Avg Verification Time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Tracker -->
+        <section id="progressTracker" class="section hidden">
+            <div class="container">
+                <div class="progress-steps">
+                    <div class="step" data-step="1">
+                        <div class="step__number">1</div>
+                        <div class="step__content">
+                            <div class="step__title">Personal Information</div>
+                            <div class="step__desc">Enter complete details</div>
+                        </div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step__number">2</div>
+                        <div class="step__content">
+                            <div class="step__title">Identity Commitment</div>
+                            <div class="step__desc">Create immutable hash</div>
+                        </div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step__number">3</div>
+                        <div class="step__content">
+                            <div class="step__title">OFAC Verification</div>
+                            <div class="step__desc">Sanctions screening</div>
+                        </div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step__number">4</div>
+                        <div class="step__content">
+                            <div class="step__title">ZK Proof Generation</div>
+                            <div class="step__desc">Privacy-preserving proof</div>
+                        </div>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step__number">5</div>
+                        <div class="step__content">
+                            <div class="step__title">Certificate & P2P</div>
+                            <div class="step__desc">Enable transactions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section id="registrationSection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Complete Registration Form</h2>
+                    <p>Enter all required information. Once committed, these details cannot be changed.</p>
+                </div>
+
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-sections">
+                        <div class="form-section">
+                            <h3>Personal Information</h3>
+                            <div class="form-group">
+                                <label for="fullName" class="form-label">Full Legal Name</label>
+                                <input type="text" id="fullName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                <input type="date" id="dateOfBirth" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality" class="form-label">Nationality</label>
+                                <select id="nationality" class="form-control" required>
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="AU">Australia</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="address" class="form-label">Full Address</label>
+                                <textarea id="address" class="form-control" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Financial Information</h3>
+                            <div class="form-group">
+                                <label for="bankAccount" class="form-label">Bank Account Number</label>
+                                <input type="text" id="bankAccount" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bankName" class="form-label">Bank Name</label>
+                                <input type="text" id="bankName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="routingNumber" class="form-label">Routing Number</label>
+                                <input type="text" id="routingNumber" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="walletAddress" class="form-label">Primary Wallet Address</label>
+                                <input type="text" id="walletAddress" class="form-control" placeholder="0x..." required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary btn--lg">
+                            Proceed to Identity Commitment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Identity Commitment Section -->
+        <section id="commitmentSection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Identity Commitment</h2>
+                    <p>Review your details and create immutable cryptographic commitment</p>
+                </div>
+
+                <div class="commitment-content">
+                    <div class="details-review">
+                        <h3>Review Your Details</h3>
+                        <div id="detailsReview" class="details-card">
+                            <!-- Details will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="warning-box">
+                            <div class="warning-box__icon">⚠️</div>
+                            <div class="warning-box__content">
+                                <h4>Important: Immutable Commitment</h4>
+                                <p>Once you confirm, these details will be cryptographically committed and <strong>cannot be changed</strong>. Any future transactions must use these exact details to prevent fraud.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="commitment-process">
+                        <div id="commitmentStatus" class="commitment-status">
+                            <div class="status status--pending">Ready to Commit</div>
+                            <p>Click below to create your immutable identity commitment</p>
+                        </div>
+                        
+                        <div class="commitment-actions">
+                            <button id="backToForm" class="btn btn--outline">
+                                Back to Edit Details
+                            </button>
+                            <button id="confirmCommitment" class="btn btn--primary btn--lg">
+                                Confirm & Create Commitment
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="commitmentResult" class="commitment-result hidden">
+                        <div class="commitment-card">
+                            <h3>Identity Commitment Created</h3>
+                            <div class="commitment-hash">
+                                <label>Commitment Hash:</label>
+                                <div id="commitmentHash" class="hash-display"></div>
+                            </div>
+                            <div class="commitment-timestamp">
+                                <label>Timestamp:</label>
+                                <div id="commitmentTimestamp" class="timestamp-display"></div>
+                            </div>
+                            <button id="proceedToVerification" class="btn btn--primary">
+                                Proceed to OFAC Verification
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OFAC Verification Section -->
+        <section id="verificationSection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>OFAC Sanctions Verification</h2>
+                    <p>Checking your committed details against international sanctions databases</p>
+                </div>
+
+                <div class="verification-process">
+                    <div class="database-checks">
+                        <div class="database-check" data-db="ofac">
+                            <div class="check-status">
+                                <div class="check-icon">⏳</div>
+                                <div class="check-details">
+                                    <h4>OFAC SDN List</h4>
+                                    <p>8,456 entries • Last updated: Today</p>
+                                    <div class="check-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-bar__fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="database-check" data-db="eu">
+                            <div class="check-status">
+                                <div class="check-icon">⏳</div>
+                                <div class="check-details">
+                                    <h4>EU Sanctions List</h4>
+                                    <p>3,921 entries • Last updated: Today</p>
+                                    <div class="check-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-bar__fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="database-check" data-db="un">
+                            <div class="check-status">
+                                <div class="check-icon">⏳</div>
+                                <div class="check-details">
+                                    <h4>UN Security Council</h4>
+                                    <p>1,284 entries • Last updated: Yesterday</p>
+                                    <div class="check-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-bar__fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="verificationResult" class="verification-result hidden">
+                        <!-- Result will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZK Proof Generation Section -->
+        <section id="zkProofSection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Zero-Knowledge Proof Generation</h2>
+                    <p>Creating cryptographic proof of compliance without revealing personal data</p>
+                </div>
+
+                <div class="zk-proof-process">
+                    <div class="proof-stages">
+                        <div class="proof-stage" data-stage="circuit">
+                            <div class="stage-icon">🔄</div>
+                            <div class="stage-content">
+                                <h4>Building ZK Circuit</h4>
+                                <p>Constructing cryptographic circuit for compliance proof</p>
+                                <div class="stage-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-bar__fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="proof-stage" data-stage="witness">
+                            <div class="stage-icon">📝</div>
+                            <div class="stage-content">
+                                <h4>Generating Witness</h4>
+                                <p>Creating private inputs for zero-knowledge proof</p>
+                                <div class="stage-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-bar__fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="proof-stage" data-stage="proof">
+                            <div class="stage-icon">🔐</div>
+                            <div class="stage-content">
+                                <h4>Computing Proof</h4>
+                                <p>Generating cryptographic proof of compliance</p>
+                                <div class="stage-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-bar__fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="zkProofResult" class="zk-proof-result hidden">
+                        <!-- Result will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate & Dashboard Section -->
+        <section id="certificateSection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Compliance Certificate Issued</h2>
+                    <p>Your zero-knowledge compliance certificate is ready</p>
+                </div>
+
+                <div class="certificate-content">
+                    <div class="certificate-card">
+                        <div class="certificate-header">
+                            <div class="certificate-badge">✅</div>
+                            <h3>ZK-OFAC Compliance Certificate</h3>
+                        </div>
+                        
+                        <div class="certificate-body">
+                            <div class="certificate-field">
+                                <label>Certificate ID:</label>
+                                <div id="certificateId" class="certificate-value"></div>
+                            </div>
+                            <div class="certificate-field">
+                                <label>Identity Commitment:</label>
+                                <div id="certCommitmentHash" class="certificate-value"></div>
+                            </div>
+                            <div class="certificate-field">
+                                <label>Issue Date:</label>
+                                <div id="issueDate" class="certificate-value"></div>
+                            </div>
+                            <div class="certificate-field">
+                                <label>Valid Until:</label>
+                                <div id="expiryDate" class="certificate-value"></div>
+                            </div>
+                        </div>
+
+                        <div class="certificate-qr">
+                            <div class="qr-placeholder">
+                                📱 QR Code<br>
+                                <small>Scan to verify</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-actions">
+                        <h3>Available Actions</h3>
+                        <div class="action-grid">
+                            <button id="accessP2P" class="action-btn">
+                                <div class="action-icon">💸</div>
+                                <div class="action-content">
+                                    <h4>P2P Transactions</h4>
+                                    <p>Make compliant peer-to-peer payments</p>
+                                </div>
+                            </button>
+                            <button id="viewHistory" class="action-btn">
+                                <div class="action-icon">📊</div>
+                                <div class="action-content">
+                                    <h4>Transaction History</h4>
+                                    <p>View your compliance and transaction records</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- P2P Transaction Section -->
+        <section id="p2pSection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>P2P Transactions</h2>
+                    <p>Send payments with automatic compliance verification</p>
+                </div>
+
+                <div class="p2p-content">
+                    <div class="sender-verification">
+                        <h3>Sender Verification</h3>
+                        <div id="senderStatus" class="verification-status">
+                            <div class="status status--success">✅ Identity Verified</div>
+                            <p>Your details match the committed identity hash</p>
+                        </div>
+                    </div>
+
+                    <form id="p2pForm" class="p2p-form">
+                        <div class="form-group">
+                            <label for="recipientWallet" class="form-label">Recipient Wallet Address</label>
+                            <input type="text" id="recipientWallet" class="form-control" placeholder="0x..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipientName" class="form-label">Recipient Name (Optional)</label>
+                            <input type="text" id="recipientName" class="form-control" placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount" class="form-label">Amount</label>
+                                <input type="number" id="amount" class="form-control" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="currency" class="form-label">Currency</label>
+                                <select id="currency" class="form-control" required>
+                                    <option value="USDC">USDC</option>
+                                    <option value="ETH">ETH</option>
+                                    <option value="BTC">BTC</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="memo" class="form-label">Transaction Memo (Optional)</label>
+                            <input type="text" id="memo" class="form-control" placeholder="Payment description">
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full-width">
+                            Send Payment
+                        </button>
+                    </form>
+
+                    <div id="transactionResult" class="transaction-result hidden">
+                        <!-- Result will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transaction History Section -->
+        <section id="historySection" class="section hidden">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Transaction History & Compliance Status</h2>
+                    <p>Complete record of your compliance verifications and transactions</p>
+                </div>
+
+                <div class="history-content">
+                    <div class="compliance-summary">
+                        <h3>Compliance Summary</h3>
+                        <div class="summary-grid">
+                            <div class="summary-card">
+                                <div class="summary-value">Active</div>
+                                <div class="summary-label">Certificate Status</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-value" id="totalTransactions">0</div>
+                                <div class="summary-label">Total Transactions</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-value">0</div>
+                                <div class="summary-label">Fraud Attempts Blocked</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-value">100%</div>
+                                <div class="summary-label">Compliance Rate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transaction-history">
+                        <h3>Recent Transactions</h3>
+                        <div id="transactionList" class="transaction-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📄</div>
+                                <h4>No Transactions Yet</h4>
+                                <p>Your transaction history will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-actions">
+                    <button id="backToP2P" class="btn btn--primary">Back to P2P Transactions</button>
+                    <button id="backToCertificate" class="btn btn--outline">Back to Certificate</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ZK-OFAC Portal. Privacy-preserving compliance with fraud prevention.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
